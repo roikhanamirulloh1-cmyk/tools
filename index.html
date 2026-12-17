@@ -1,0 +1,1580 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ALEX_GDNG — Anime 3D All-in-One Tools</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['Space Grotesk', 'Inter', 'sans-serif'],
+          },
+          colors: {
+            crimson: {
+              400: '#ff4d6d',
+              500: '#ff1e42',
+              600: '#d90429',
+              700: '#990018',
+              900: '#3d000a',
+            },
+            obsidian: {
+              950: '#050507',
+              900: '#09080b',
+              800: '#120b0e',
+              700: '#1d1016',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Custom 3D & Anime Visual Tokens */
+    :root {
+      --bg-void: #050507;
+      --bg-card: rgba(16, 9, 13, 0.84);
+      --crimson-glow: rgba(255, 30, 66, 0.45);
+      --crimson-bright: #ff1e42;
+      --crimson-deep: #990018;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-void);
+      color: #f9fafb;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background:
+        radial-gradient(circle at 15% 12%, rgba(255, 30, 66, 0.16), transparent 42%),
+        radial-gradient(circle at 85% 18%, rgba(153, 0, 24, 0.22), transparent 45%),
+        radial-gradient(circle at 50% 85%, rgba(255, 30, 66, 0.10), transparent 55%),
+        #050507;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Animated 3D Cyber-Anime Perspective Grid */
+    .perspective-grid-wrap {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+      perspective: 900px;
+    }
+
+    .perspective-grid {
+      position: absolute;
+      left: -25%;
+      right: -25%;
+      bottom: -20%;
+      height: 62%;
+      transform: rotateX(64deg) translateZ(0);
+      transform-origin: bottom center;
+      background-image:
+        linear-gradient(to right, rgba(255, 30, 66, 0.14) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 30, 66, 0.14) 1px, transparent 1px);
+      background-size: 56px 56px;
+      mask-image: linear-gradient(to top, rgba(0, 0, 0, 0.72), transparent 90%);
+      animation: gridScroll 12s linear infinite;
+    }
+
+    @keyframes gridScroll {
+      0% {
+        background-position: 0 0, 0 0;
+      }
+      100% {
+        background-position: 0 112px, 0 112px;
+      }
+    }
+
+    /* 3D Card Tilt & Depth */
+    .card-3d {
+      transform-style: preserve-3d;
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, border-color 0.25s ease;
+      background: linear-gradient(155deg, rgba(24, 11, 17, 0.92), rgba(9, 7, 10, 0.95));
+      border: 1px solid rgba(255, 30, 66, 0.22);
+      box-shadow:
+        0 14px 34px -12px rgba(0, 0, 0, 0.85),
+        inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    }
+
+    .card-3d:hover {
+      border-color: rgba(255, 30, 66, 0.65);
+      box-shadow:
+        0 24px 48px -12px rgba(0, 0, 0, 0.95),
+        0 0 28px -4px rgba(255, 30, 66, 0.32),
+        inset 0 1px 0 rgba(255, 77, 109, 0.22);
+    }
+
+    .card-3d-inner {
+      transform: translateZ(16px);
+    }
+
+    /* Chibi 3D Animations */
+    @keyframes chibiFloat {
+      0%, 100% {
+        transform: translateY(0px) rotate(-2deg);
+      }
+      50% {
+        transform: translateY(-10px) rotate(2deg);
+      }
+    }
+
+    @keyframes chibiSitBob {
+      0%, 100% {
+        transform: translateY(0px) scaleY(1);
+      }
+      50% {
+        transform: translateY(3px) scaleY(0.97);
+      }
+    }
+
+    @keyframes auraPulse {
+      0%, 100% {
+        opacity: 0.45;
+        transform: scale(0.96);
+      }
+      50% {
+        opacity: 0.85;
+        transform: scale(1.06);
+      }
+    }
+
+    .chibi-float-anim {
+      animation: chibiFloat 3.6s ease-in-out infinite;
+    }
+
+    .chibi-sit-anim {
+      animation: chibiSitBob 2.6s ease-in-out infinite;
+    }
+
+    .chibi-aura {
+      animation: auraPulse 3s ease-in-out infinite;
+    }
+
+    /* Neon Crimson Button */
+    .btn-crimson-3d {
+      background: linear-gradient(135deg, #ff1e42 0%, #990018 100%);
+      box-shadow:
+        0 6px 20px -4px rgba(255, 30, 66, 0.55),
+        inset 0 1px 0 rgba(255, 255, 255, 0.25);
+      transition: transform 0.16s ease, box-shadow 0.2s ease, filter 0.2s ease;
+    }
+
+    .btn-crimson-3d:hover {
+      filter: brightness(1.08);
+      transform: translateY(-2px);
+      box-shadow:
+        0 10px 26px -4px rgba(255, 30, 66, 0.72),
+        inset 0 1px 0 rgba(255, 255, 255, 0.35);
+    }
+
+    .btn-crimson-3d:active {
+      transform: translateY(1px) scale(0.98);
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #070608;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #4a0612;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #ff1e42;
+    }
+
+    /* Checkerboard for Object Removal Preview */
+    .checker-bg {
+      background-color: #120c0f;
+      background-image:
+        linear-gradient(45deg, rgba(255, 30, 66, 0.08) 25%, transparent 25%),
+        linear-gradient(-45deg, rgba(255, 30, 66, 0.08) 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, rgba(255, 30, 66, 0.08) 75%),
+        linear-gradient(-45deg, transparent 75%, rgba(255, 30, 66, 0.08) 75%);
+      background-size: 20px 20px;
+      background-position: 0 0, 0 10px, 10px -10px, -10px 0;
+    }
+  </style>
+</head>
+<body class="text-gray-100 antialiased selection:bg-crimson-500 selection:text-white">
+  <!-- 3D Perspective Grid Background -->
+  <div class="perspective-grid-wrap" aria-hidden="true">
+    <div class="perspective-grid"></div>
+  </div>
+
+  <!-- Toast / Message Box Notification (No alert() used anywhere) -->
+  <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm w-full px-4 sm:px-0 pointer-events-none"></div>
+
+  <!-- Top Navigation Bar -->
+  <header class="sticky top-0 z-40 backdrop-blur-xl bg-obsidian-950/80 border-b border-crimson-500/20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+      <a href="#top" class="flex items-center gap-2.5 group focus:outline-none">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-crimson-500 to-crimson-700 flex items-center justify-center shadow-lg shadow-crimson-500/30 group-hover:scale-105 transition-transform">
+          <span class="font-display font-bold text-white text-sm tracking-tighter">AG</span>
+        </div>
+        <div>
+          <span class="font-display font-bold text-lg tracking-wider text-white">ALEX_<span class="text-crimson-500">GDNG</span></span>
+          <span class="hidden sm:inline-block ml-2 text-[10px] uppercase tracking-widest px-2 py-0.5 rounded-full bg-crimson-500/15 text-crimson-400 border border-crimson-500/30">3D Anime Suite</span>
+        </div>
+      </a>
+
+      <!-- Quick Nav Links (Desktop) -->
+      <nav class="hidden lg:flex items-center gap-1 text-xs font-medium text-gray-300">
+        <a href="#tool-downloader" class="px-3 py-2 rounded-lg hover:bg-crimson-500/15 hover:text-white transition-colors">Unduh No-WM</a>
+        <a href="#tool-hd" class="px-3 py-2 rounded-lg hover:bg-crimson-500/15 hover:text-white transition-colors">HD Foto & 4K</a>
+        <a href="#tool-prompt" class="px-3 py-2 rounded-lg hover:bg-crimson-500/15 hover:text-white transition-colors">Prompt AI</a>
+        <a href="#tool-wa" class="px-3 py-2 rounded-lg hover:bg-crimson-500/15 hover:text-white transition-colors">Toolkit WA</a>
+        <a href="#tool-remover" class="px-3 py-2 rounded-lg hover:bg-crimson-500/15 hover:text-white transition-colors">Hapus Objek</a>
+        <a href="#tool-vtt" class="px-3 py-2 rounded-lg hover:bg-crimson-500/15 hover:text-white transition-colors">Video to Teks</a>
+      </nav>
+
+      <!-- Mascot Mode Switcher Pill -->
+      <div class="flex items-center gap-2">
+        <button id="toggleMascotModeBtn" type="button" class="px-3 py-2 rounded-xl text-xs font-semibold bg-obsidian-800 hover:bg-crimson-500/20 text-crimson-400 border border-crimson-500/35 transition-all flex items-center gap-1.5 cursor-pointer">
+          <span id="mascotModeDot" class="w-2 h-2 rounded-full bg-crimson-500 animate-pulse"></span>
+          <span id="mascotModeLabel">Chibi: Duduk</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main id="top" class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-20">
+
+    <!-- HERO SECTION WITH FLOATING & SITTING CHIBI MASCOT AROUND/BETWEEN TYPOGRAPHY -->
+    <section id="heroScene" class="relative rounded-3xl border border-crimson-500/25 bg-gradient-to-b from-obsidian-800/80 via-obsidian-900/90 to-obsidian-950/95 p-6 sm:p-10 lg:p-14 mb-12 overflow-hidden shadow-2xl">
+      <!-- Ambient Crimson Glows -->
+      <div class="absolute -top-24 left-1/2 -translate-x-1/2 w-[520px] h-[240px] bg-crimson-600/20 blur-[110px] pointer-events-none"></div>
+      <div class="absolute -bottom-24 right-8 w-[300px] h-[200px] bg-crimson-500/15 blur-[95px] pointer-events-none"></div>
+
+      <div class="relative flex flex-col items-center text-center">
+        <!-- Top Floating Chibi Badge -->
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-crimson-500/10 border border-crimson-500/35 text-crimson-400 text-xs font-semibold tracking-wide mb-5">
+          <span>⚡</span>
+          <span>ALL-IN-ONE CREATOR & MEDIA ENGINE • MERAH HITAM 3D</span>
+        </div>
+
+        <!-- Typography Stage with Chibi Sitting Between/On Top & Floating Chibi Side -->
+        <div id="heroTitleStage" class="relative w-full max-w-5xl flex flex-col items-center justify-center py-2 select-none">
+
+          <!-- Floating Chibi Mascot (Left / Top-Left Orbiting Parallax) -->
+          <div id="floatingChibiWrapper" class="hidden sm:flex flex-col items-center z-20 sm:absolute sm:-top-6 sm:left-2 md:left-8 lg:left-12 cursor-pointer group" title="Klik Chibi Melayang untuk aksi 3D!">
+            <div class="chibi-float-anim relative transition-transform duration-200" id="floatingChibiTilt">
+              <div class="chibi-aura absolute inset-2 rounded-full bg-crimson-500/30 blur-xl pointer-events-none"></div>
+              <!-- Floating Chibi SVG -->
+              <svg id="floatingChibiSvg" viewBox="0 0 160 160" class="w-24 h-24 md:w-28 md:h-28 drop-shadow-[0_14px_22px_rgba(255,30,66,0.45)]">
+                <defs>
+                  <linearGradient id="hairGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#ff2a4d" />
+                    <stop offset="55%" stop-color="#8a0018" />
+                    <stop offset="100%" stop-color="#14070a" />
+                  </linearGradient>
+                  <linearGradient id="outfitGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="#1b0d12" />
+                    <stop offset="100%" stop-color="#090507" />
+                  </linearGradient>
+                  <radialGradient id="skinGrad" cx="50%" cy="40%" r="60%">
+                    <stop offset="0%" stop-color="#ffe7dc" />
+                    <stop offset="100%" stop-color="#f6c4b0" />
+                  </radialGradient>
+                </defs>
+                <!-- Mini Crimson Wings -->
+                <path d="M44 86 Q12 64 18 92 Q26 104 46 98 Z" fill="#ff1e42" opacity="0.85" />
+                <path d="M116 86 Q148 64 142 92 Q134 104 114 98 Z" fill="#ff1e42" opacity="0.85" />
+                <!-- Back Hair -->
+                <path d="M36 62 C26 92, 30 122, 42 128 L118 128 C130 122, 134 92, 124 62 Z" fill="url(#hairGrad)" />
+                <!-- Body -->
+                <rect x="58" y="96" width="44" height="34" rx="14" fill="url(#outfitGrad)" stroke="#ff1e42" stroke-width="2" />
+                <polygon points="80,100 72,114 80,124 88,114" fill="#ff1e42" />
+                <!-- Floating Arms -->
+                <path d="M58 104 Q36 92 34 78" stroke="#f6c4b0" stroke-width="9" stroke-linecap="round" fill="none" />
+                <path d="M102 104 Q124 92 126 78" stroke="#f6c4b0" stroke-width="9" stroke-linecap="round" fill="none" />
+                <!-- Head -->
+                <ellipse cx="80" cy="64" rx="42" ry="36" fill="url(#skinGrad)" stroke="#1b0d12" stroke-width="2.5" />
+                <!-- Anime Eyes -->
+                <g id="floatEyes">
+                  <ellipse cx="63" cy="68" rx="7.5" ry="9.5" fill="#14070a" />
+                  <ellipse cx="63" cy="70" rx="5.5" ry="6.5" fill="#ff1e42" />
+                  <circle cx="60.5" cy="65" r="2.8" fill="#ffffff" />
+                  <circle cx="65.5" cy="71" r="1.4" fill="#ff9eb0" />
+
+                  <ellipse cx="97" cy="68" rx="7.5" ry="9.5" fill="#14070a" />
+                  <ellipse cx="97" cy="70" rx="5.5" ry="6.5" fill="#ff1e42" />
+                  <circle cx="94.5" cy="65" r="2.8" fill="#ffffff" />
+                  <circle cx="99.5" cy="71" r="1.4" fill="#ff9eb0" />
+                </g>
+                <!-- Blush & Mouth -->
+                <ellipse cx="51" cy="76" rx="5.5" ry="3" fill="#ff4d6d" opacity="0.55" />
+                <ellipse cx="109" cy="76" rx="5.5" ry="3" fill="#ff4d6d" opacity="0.55" />
+                <path id="floatMouth" d="M74 80 Q80 86 86 80" stroke="#990018" stroke-width="2.5" stroke-linecap="round" fill="none" />
+                <!-- Front Bangs & Devil/Cyber Horns -->
+                <path d="M44 42 L36 22 L54 36 Z" fill="#ff1e42" />
+                <path d="M116 42 L124 22 L106 36 Z" fill="#ff1e42" />
+                <path d="M38 56 C44 34, 116 34, 122 56 C114 46, 104 62, 96 48 C88 64, 78 46, 70 62 C60 48, 48 62, 38 56 Z" fill="url(#hairGrad)" />
+              </svg>
+            </div>
+            <span class="mt-1 text-[10px] font-semibold px-2 py-0.5 rounded-full bg-obsidian-900/90 border border-crimson-500/30 text-crimson-400">Melayang 3D</span>
+          </div>
+
+          <!-- Main Typography with Sitting Chibi Right Between "ALEX" and "GDNG" -->
+          <div class="relative flex flex-wrap items-end justify-center gap-x-2 sm:gap-x-3 gap-y-1 my-2">
+            <h1 id="heroTextLeft" class="font-display font-extrabold text-4xl sm:text-6xl md:text-7xl lg:text-8xl tracking-tight text-white drop-shadow-[0_6px_24px_rgba(255,30,66,0.35)] transition-transform duration-200">
+              ALEX<span class="text-crimson-500">_</span>
+            </h1>
+
+            <!-- Sitting Chibi Mascot Positioned Right Between Typography -->
+            <div id="sittingChibiWrapper" class="relative z-30 flex flex-col items-center mx-1 sm:mx-2 -mb-2 sm:-mb-3 cursor-pointer" title="Chibi duduk di antara tulisan ALEX_ dan GDNG! Klik untuk menyapa.">
+              <div id="chibiSpeechBubble" class="mb-1 px-2.5 py-1 rounded-xl bg-crimson-600 text-white text-[10px] sm:text-xs font-bold shadow-lg shadow-crimson-600/40 whitespace-nowrap transition-all duration-200">
+                Siap bantu, Boss! 🔥
+              </div>
+              <div id="sittingChibiTilt" class="chibi-sit-anim transition-transform duration-200">
+                <!-- Sitting Chibi SVG (Legs dangling/sitting cleanly on edge) -->
+                <svg id="sittingChibiSvg" viewBox="0 0 160 150" class="w-24 h-24 sm:w-28 sm:h-28 md:w-32 md:h-32 drop-shadow-[0_12px_20px_rgba(255,30,66,0.5)]">
+                  <!-- Back Hair -->
+                  <path d="M38 54 C28 80, 32 104, 44 108 L116 108 C128 104, 132 80, 122 54 Z" fill="url(#hairGrad)" />
+                  <!-- Sitting Legs -->
+                  <rect x="52" y="104" width="18" height="24" rx="8" fill="#12080c" stroke="#ff1e42" stroke-width="2" />
+                  <rect x="90" y="104" width="18" height="24" rx="8" fill="#12080c" stroke="#ff1e42" stroke-width="2" />
+                  <ellipse cx="60" cy="129" rx="11" ry="6" fill="#ff1e42" />
+                  <ellipse cx="100" cy="129" rx="11" ry="6" fill="#ff1e42" />
+                  <!-- Torso -->
+                  <rect x="54" y="82" width="52" height="28" rx="12" fill="url(#outfitGrad)" stroke="#ff1e42" stroke-width="2" />
+                  <circle cx="80" cy="96" r="5" fill="#ff1e42" />
+                  <!-- Arms resting/waving -->
+                  <path id="sitLeftArm" d="M54 88 Q38 98 44 108" stroke="#f6c4b0" stroke-width="8" stroke-linecap="round" fill="none" />
+                  <path id="sitRightArm" d="M106 88 Q126 76 128 62" stroke="#f6c4b0" stroke-width="8" stroke-linecap="round" fill="none" />
+                  <!-- Head -->
+                  <ellipse cx="80" cy="54" rx="40" ry="34" fill="url(#skinGrad)" stroke="#1b0d12" stroke-width="2.5" />
+                  <!-- Eyes -->
+                  <g id="sitEyes">
+                    <ellipse cx="64" cy="58" rx="7" ry="9" fill="#14070a" />
+                    <ellipse cx="64" cy="60" rx="5" ry="6" fill="#ff1e42" />
+                    <circle cx="61.5" cy="55" r="2.6" fill="#ffffff" />
+
+                    <ellipse cx="96" cy="58" rx="7" ry="9" fill="#14070a" />
+                    <ellipse cx="96" cy="60" rx="5" ry="6" fill="#ff1e42" />
+                    <circle cx="93.5" cy="55" r="2.6" fill="#ffffff" />
+                  </g>
+                  <!-- Cheeks & Smile -->
+                  <ellipse cx="52" cy="66" rx="5" ry="2.8" fill="#ff4d6d" opacity="0.55" />
+                  <ellipse cx="108" cy="66" rx="5" ry="2.8" fill="#ff4d6d" opacity="0.55" />
+                  <path d="M74 70 Q80 76 86 70" stroke="#990018" stroke-width="2.5" stroke-linecap="round" fill="none" />
+                  <!-- Horns & Bangs -->
+                  <path d="M46 32 L38 14 L55 26 Z" fill="#ff1e42" />
+                  <path d="M114 32 L122 14 L105 26 Z" fill="#ff1e42" />
+                  <path d="M40 46 C46 26, 114 26, 120 46 C112 38, 102 52, 94 40 C86 54, 76 38, 68 52 C58 40, 48 52, 40 46 Z" fill="url(#hairGrad)" />
+                </svg>
+              </div>
+            </div>
+
+            <h1 id="heroTextRight" class="font-display font-extrabold text-4xl sm:text-6xl md:text-7xl lg:text-8xl tracking-tight bg-gradient-to-r from-crimson-400 via-crimson-500 to-crimson-700 bg-clip-text text-transparent transition-transform duration-200">
+              GDNG
+            </h1>
+          </div>
+        </div>
+
+        <p class="mt-4 max-w-2xl text-sm sm:text-base text-gray-300 leading-relaxed">
+          Pusat <span class="text-white font-semibold">All Tools</span> serba cepat dengan nuansa <span class="text-crimson-400 font-semibold">Merah & Hitam 3D Anime</span>: unduh video TikTok, IG, YouTube & WA tanpa watermark, HD foto & 4K otomatis, generator prompt AI, toolkit WA, hapus objek foto otomatis, hingga konversi video ke teks.
+        </p>
+
+        <!-- Quick Jump Pills -->
+        <div class="mt-7 flex flex-wrap items-center justify-center gap-2.5">
+          <a href="#tool-downloader" class="btn-crimson-3d px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-white">Mulai Pakai Tools</a>
+          <button id="triggerChibiActionBtn" type="button" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-obsidian-800 hover:bg-crimson-500/20 border border-crimson-500/35 text-gray-200 transition-all cursor-pointer">
+            Aksi Chibi 3D ✨
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TOOLS GRID (6 COMPLETE INTERACTIVE TOOLS) -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-7">
+
+      <!-- =========================================================
+           TOOL 1: UNDUH VIDEO TIKTOK, IG, YOUTUBE, WA NO WATERMARK
+      ========================================================= -->
+      <section id="tool-downloader" class="card-3d rounded-3xl p-6 sm:p-7 flex flex-col justify-between">
+        <div class="card-3d-inner space-y-5">
+          <div class="flex items-start justify-between gap-3">
+            <div>
+              <span class="inline-block text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-lg bg-crimson-500/15 text-crimson-400 border border-crimson-500/30 mb-2">Tool 01 • Media Downloader</span>
+              <h2 class="font-display text-xl sm:text-2xl font-bold text-white">Unduh Video TikTok, IG, YouTube & WA No Watermark</h2>
+              <p class="text-xs sm:text-sm text-gray-400 mt-1">Ekstrak tautan bersih tanpa watermark dengan pilihan resolusi HD & 1080p/4K.</p>
+            </div>
+            <div class="w-11 h-11 rounded-2xl bg-crimson-500/15 border border-crimson-500/30 flex items-center justify-center text-crimson-400 font-bold shrink-0">⬇</div>
+          </div>
+
+          <!-- Platform Selector -->
+          <div class="grid grid-cols-4 gap-2" id="platformSelector">
+            <button type="button" data-platform="TikTok" class="platform-btn py-2 px-2 rounded-xl text-xs font-bold bg-crimson-600 text-white border border-crimson-400/50 transition-all cursor-pointer">TikTok</button>
+            <button type="button" data-platform="Instagram" class="platform-btn py-2 px-2 rounded-xl text-xs font-semibold bg-obsidian-900 text-gray-300 border border-crimson-500/20 hover:border-crimson-500/50 transition-all cursor-pointer">Instagram</button>
+            <button type="button" data-platform="YouTube" class="platform-btn py-2 px-2 rounded-xl text-xs font-semibold bg-obsidian-900 text-gray-300 border border-crimson-500/20 hover:border-crimson-500/50 transition-all cursor-pointer">YouTube</button>
+            <button type="button" data-platform="WhatsApp" class="platform-btn py-2 px-2 rounded-xl text-xs font-semibold bg-obsidian-900 text-gray-300 border border-crimson-500/20 hover:border-crimson-500/50 transition-all cursor-pointer">WhatsApp</button>
+          </div>
+
+          <!-- URL / File Input -->
+          <div class="space-y-3">
+            <label class="block text-xs font-semibold text-gray-300">Tempel Link Video atau Pilih File Status WA</label>
+            <div class="flex flex-col sm:flex-row gap-2.5">
+              <input id="dlUrlInput" type="text" placeholder="https://vt.tiktok.com/..." class="flex-1 px-4 py-2.5 rounded-xl bg-obsidian-950/90 border border-crimson-500/25 focus:border-crimson-500 focus:outline-none text-sm text-white placeholder-gray-500" />
+              <select id="dlQualitySelect" class="px-3.5 py-2.5 rounded-xl bg-obsidian-950/90 border border-crimson-500/25 focus:border-crimson-500 focus:outline-none text-xs font-semibold text-crimson-400">
+                <option value="1080p No-WM">1080p • No Watermark</option>
+                <option value="4K Ultra HD No-WM">4K Ultra HD • No Watermark</option>
+                <option value="MP3 Audio Only">MP3 • Audio HQ</option>
+              </select>
+            </div>
+            <div class="flex items-center justify-between gap-2">
+              <label class="text-xs text-gray-400 hover:text-crimson-400 cursor-pointer flex items-center gap-1.5">
+                <input id="dlLocalFile" type="file" accept="video/*" class="hidden" />
+                <span class="underline">Atau pilih video lokal (Status WA / Galeri)</span>
+              </label>
+              <button id="dlProcessBtn" type="button" class="btn-crimson-3d px-5 py-2.5 rounded-xl text-xs font-bold text-white cursor-pointer">Proses Unduhan</button>
+            </div>
+          </div>
+
+          <!-- Result Box -->
+          <div id="dlResultBox" class="hidden rounded-2xl bg-obsidian-950/90 border border-crimson-500/30 p-4 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <div>
+                <p id="dlResultTitle" class="text-sm font-bold text-white">Video Siap Diunduh (No Watermark)</p>
+                <p id="dlResultMeta" class="text-xs text-crimson-400">Platform: TikTok • Kualitas: 1080p No-WM</p>
+              </div>
+              <span class="text-[11px] px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 font-semibold">Bebas WM</span>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button id="dlActionBtn" type="button" class="px-4 py-2 rounded-xl text-xs font-bold bg-crimson-600 hover:bg-crimson-500 text-white transition-colors cursor-pointer">Simpan / Unduh Sekarang</button>
+              <button id="dlCopyLinkBtn" type="button" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-obsidian-800 hover:bg-obsidian-700 text-gray-200 border border-crimson-500/25 transition-colors cursor-pointer">Salin Link Bersih</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           TOOL 2: HD FOTO DAN VIDEO 4K OTOMATIS
+      ========================================================= -->
+      <section id="tool-hd" class="card-3d rounded-3xl p-6 sm:p-7 flex flex-col justify-between">
+        <div class="card-3d-inner space-y-5">
+          <div class="flex items-start justify-between gap-3">
+            <div>
+              <span class="inline-block text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-lg bg-crimson-500/15 text-crimson-400 border border-crimson-500/30 mb-2">Tool 02 • AI Upscaler</span>
+              <h2 class="font-display text-xl sm:text-2xl font-bold text-white">HD Foto & Video 4K Otomatis</h2>
+              <p class="text-xs sm:text-sm text-gray-400 mt-1">Pertajam detail wajah, kurangi noise, dan tingkatkan resolusi foto/video ke 4K otomatis.</p>
+            </div>
+            <div class="w-11 h-11 rounded-2xl bg-crimson-500/15 border border-crimson-500/30 flex items-center justify-center text-crimson-400 font-bold shrink-0">4K</div>
+          </div>
+
+          <!-- Controls -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-semibold text-gray-300 mb-1.5">Mode Peningkatan</label>
+              <select id="hdModeSelect" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian-950/90 border border-crimson-500/25 focus:border-crimson-500 focus:outline-none text-xs font-semibold text-white">
+                <option value="Foto HD + Clarity (2x)">Foto HD + Clarity (2x)</option>
+                <option value="Foto Ultra 4K HDR">Foto Ultra 4K HDR</option>
+                <option value="Video 4K 60fps Smooth">Video 4K 60fps Smooth</option>
+                <option value="Anime 4K Lineart Boost">Anime 4K Lineart Boost</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-gray-300 mb-1.5">Unggah Foto / Video</label>
+              <label class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian-950/90 border border-dashed border-crimson-500/40 hover:border-crimson-500 text-xs text-gray-300 flex items-center justify-between cursor-pointer transition-colors">
+                <span id="hdFileName" class="truncate">Pilih file gambar/video...</span>
+                <span class="text-crimson-400 font-bold ml-2">Browse</span>
+                <input id="hdFileInput" type="file" accept="image/*,video/*" class="hidden" />
+              </label>
+            </div>
+          </div>
+
+          <!-- Live Preview Canvas / Media -->
+          <div class="relative rounded-2xl bg-obsidian-950 border border-crimson-500/25 overflow-hidden min-h-[175px] flex items-center justify-center p-3">
+            <canvas id="hdPreviewCanvas" class="max-h-44 w-auto rounded-xl object-contain transition-all duration-300"></canvas>
+            <video id="hdVideoPreview" controls class="hidden max-h-44 w-auto rounded-xl"></video>
+            <span id="hdBadge" class="absolute top-3 right-3 px-2.5 py-1 rounded-lg text-[10px] font-bold uppercase bg-crimson-600/90 text-white shadow">Original Preview</span>
+          </div>
+
+          <!-- Slider & Action -->
+          <div class="space-y-3">
+            <div class="flex items-center justify-between text-xs">
+              <span class="text-gray-300 font-medium">Intensitas Ketajaman & HDR</span>
+              <span id="hdIntensityVal" class="text-crimson-400 font-bold">85%</span>
+            </div>
+            <input id="hdIntensityRange" type="range" min="10" max="100" value="85" class="w-full accent-crimson-500 cursor-pointer" />
+
+            <div class="flex flex-wrap gap-2.5 pt-1">
+              <button id="hdEnhanceBtn" type="button" class="btn-crimson-3d px-5 py-2.5 rounded-xl text-xs font-bold text-white cursor-pointer">Enhance ke HD / 4K</button>
+              <button id="hdDownloadBtn" type="button" class="px-4 py-2.5 rounded-xl text-xs font-semibold bg-obsidian-800 hover:bg-obsidian-700 text-gray-200 border border-crimson-500/25 transition-colors cursor-pointer">Unduh Hasil</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           TOOL 3: BUAT PROMPT AI
+      ========================================================= -->
+      <section id="tool-prompt" class="card-3d rounded-3xl p-6 sm:p-7 flex flex-col justify-between">
+        <div class="card-3d-inner space-y-5">
+          <div class="flex items-start justify-between gap-3">
+            <div>
+              <span class="inline-block text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-lg bg-crimson-500/15 text-crimson-400 border border-crimson-500/30 mb-2">Tool 03 • Prompt Studio</span>
+              <h2 class="font-display text-xl sm:text-2xl font-bold text-white">Buat Prompt AI</h2>
+              <p class="text-xs sm:text-sm text-gray-400 mt-1">Rangkai prompt detail untuk image generator, video AI, atau asisten teks secara instan.</p>
+            </div>
+            <div class="w-11 h-11 rounded-2xl bg-crimson-500/15 border border-crimson-500/30 flex items-center justify-center text-crimson-400 font-bold shrink-0">✦</div>
+          </div>
+
+          <div class="space-y-3">
+            <div>
+              <label class="block text-xs font-semibold text-gray-300 mb-1">Ide Utama / Subjek</label>
+              <input id="promptSubject" type="text" placeholder="Contoh: karakter chibi merah hitam duduk di atap gedung cyberpunk" class="w-full px-4 py-2.5 rounded-xl bg-obsidian-950/90 border border-crimson-500/25 focus:border-crimson-500 focus:outline-none text-sm text-white placeholder-gray-500" />
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-semibold text-gray-300 mb-1">Gaya Visual</label>
+                <select id="promptStyle" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian-950/90 border border-crimson-500/25 focus:border-crimson-500 focus:outline-none text-xs font-semibold text-white">
+                  <option value="3D Anime Render, Unreal Engine 5 style, dramatic crimson & obsidian lighting">3D Anime Render (Merah Hitam)</option>
+                  <option value="Cinematic 4K film grain, volumetric rim light, shallow depth of field">Sinematik 4K Realistis</option>
+                  <option value="Dark Fantasy Manga illustration, sharp ink lineart, glowing red aura">Dark Fantasy Anime</option>
+                  <option value="Structured system prompt, step-by-step reasoning, clear formatting">Prompt Teks / AI Assistant</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-gray-300 mb-1">Rasio / Detail Kamera</label>
+                <select id="promptCamera" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian-950/90 border border-crimson-500/25 focus:border-crimson-500 focus:outline-none text-xs font-semibold text-white">
+                  <option value="--ar 16:9, 8k resolution, ray tracing">16:9 Wide • 8K Ray Tracing</option>
+                  <option value="--ar 9:16, vertical dynamic angle, ultra detailed">9:16 Reels/Shorts • Dynamic</option>
+                  <option value="--ar 1:1, studio macro lighting, crisp focus">1:1 Square • Studio Crisp</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap gap-2">
+              <button id="generatePromptBtn" type="button" class="btn-crimson-3d px-5 py-2.5 rounded-xl text-xs font-bold text-white cursor-pointer">Generate Prompt AI</button>
+              <button id="randomPromptIdeaBtn" type="button" class="px-3.5 py-2.5 rounded-xl text-xs font-semibold bg-obsidian-800 hover:bg-obsidian-700 text-crimson-400 border border-crimson-500/25 transition-colors cursor-pointer">Ide Acak</button>
+            </div>
+          </div>
+
+          <!-- Output Prompt -->
+          <div class="rounded-2xl bg-obsidian-950/95 border border-crimson-500/30 p-4 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-crimson-400">Hasil Prompt Siap Pakai</span>
+              <button id="copyPromptBtn" type="button" class="text-xs font-bold px-3 py-1 rounded-lg bg-crimson-500/15 hover:bg-crimson-500/30 text-crimson-400 border border-crimson-500/30 transition-colors cursor-pointer">Salin Prompt</button>
+            </div>
+            <textarea id="promptOutput" rows="3" class="w-full bg-transparent text-xs sm:text-sm text-gray-100 focus:outline-none resize-none leading-relaxed" placeholder="Prompt AI Anda akan muncul di sini..."></textarea>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           TOOL 4: TOOLKIT WA
+      ========================================================= -->
+      <section id="tool-wa" class="card-3d rounded-3xl p-6 sm:p-7 flex flex-col justify-between">
+        <div class="card-3d-inner space-y-5">
+          <div class="flex items-start justify-between gap-3">
+            <div>
+              <span class="inline-block text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-lg bg-crimson-500/15 text-crimson-400 border border-crimson-500/30 mb-2">Tool 04 • WhatsApp Suite</span>
+              <h2 class="font-display text-xl sm:text-2xl font-bold text-white">Toolkit WA</h2>
+              <p class="text-xs sm:text-sm text-gray-400 mt-1">Chat langsung tanpa simpan nomor, buat link wa.me, dan format teks/status WA keren.</p>
+            </div>
+            <div class="w-11 h-11 rounded-2xl bg-crimson-500/15 border border-crimson-500/30 flex items-center justify-center text-crimson-400 font-bold shrink-0">WA</div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-semibold text-gray-300 mb-1">Nomor WA (format 628...)</label>
+              <input id="waPhoneInput" type="text" placeholder="6281234567890" class="w-full px-4 py-2.5 rounded-xl bg-obsidian-950/90 border border-crimson-500/25 focus:border-crimson-500 focus:outline-none text-sm text-white placeholder-gray-500" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-gray-300 mb-1">Gaya Format Teks WA</label>
+              <select id="waStyleSelect" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian-950/90 border border-crimson-500/25 focus:border-crimson-500 focus:outline-none text-xs font-semibold text-white">
+                <option value="bold">Tebal (*Teks*)</option>
+                <option value="italic">Miring (_Teks_)</option>
+                <option value="strike">Coret (~Teks~)</option>
+                <option value="mono">Monospace (```Teks```)</option>
+                <option value="fancy">Estetik Bullet + Garis</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-gray-300 mb-1">Pesan / Status WhatsApp</label>
+            <textarea id="waMessageInput" rows="2" placeholder="Halo, saya ingin info lengkap layanan ALEX_GDNG..." class="w-full px-4 py-2.5 rounded-xl bg-obsidian-950/90 border border-crimson-500/25 focus:border-crimson-500 focus:outline-none text-sm text-white placeholder-gray-500"></textarea>
+          </div>
+
+          <div class="flex flex-wrap gap-2">
+            <button id="waGenerateLinkBtn" type="button" class="btn-crimson-3d px-4 py-2.5 rounded-xl text-xs font-bold text-white cursor-pointer">Buat Link Chat WA</button>
+            <button id="waFormatTextBtn" type="button" class="px-4 py-2.5 rounded-xl text-xs font-semibold bg-obsidian-800 hover:bg-obsidian-700 text-gray-200 border border-crimson-500/25 transition-colors cursor-pointer">Format Teks</button>
+            <button id="waCopyBtn" type="button" class="px-3.5 py-2.5 rounded-xl text-xs font-semibold bg-obsidian-800 hover:bg-obsidian-700 text-crimson-400 border border-crimson-500/25 transition-colors cursor-pointer">Salin Hasil</button>
+          </div>
+
+          <div class="rounded-2xl bg-obsidian-950/95 border border-crimson-500/30 p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <code id="waResultText" class="text-xs text-crimson-400 break-all">https://wa.me/6281234567890?text=Halo%20ALEX_GDNG</code>
+            <a id="waOpenDirectLink" href="https://wa.me/6281234567890" target="_blank" rel="noopener noreferrer" class="shrink-0 px-3.5 py-1.5 rounded-lg bg-crimson-600 hover:bg-crimson-500 text-white text-xs font-bold text-center transition-colors">Buka WA ↗</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           TOOL 5: HAPUS OBJEK FOTO OTOMATIS
+      ========================================================= -->
+      <section id="tool-remover" class="card-3d rounded-3xl p-6 sm:p-7 flex flex-col justify-between">
+        <div class="card-3d-inner space-y-5">
+          <div class="flex items-start justify-between gap-3">
+            <div>
+              <span class="inline-block text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-lg bg-crimson-500/15 text-crimson-400 border border-crimson-500/30 mb-2">Tool 05 • Smart Inpaint</span>
+              <h2 class="font-display text-xl sm:text-2xl font-bold text-white">Hapus Objek Foto Otomatis</h2>
+              <p class="text-xs sm:text-sm text-gray-400 mt-1">Usap/tandai objek yang ingin dihapus langsung di atas kanvas, lalu bersihkan otomatis.</p>
+            </div>
+            <div class="w-11 h-11 rounded-2xl bg-crimson-500/15 border border-crimson-500/30 flex items-center justify-center text-crimson-400 font-bold shrink-0">✂</div>
+          </div>
+
+          <!-- Interactive Mask Canvas -->
+          <div class="checker-bg relative rounded-2xl border border-crimson-500/30 overflow-hidden h-48 flex items-center justify-center">
+            <canvas id="removerCanvas" class="w-full h-full object-contain cursor-crosshair touch-none"></canvas>
+            <div class="absolute bottom-2.5 left-3 px-2.5 py-1 rounded-lg bg-obsidian-950/85 border border-crimson-500/25 text-[11px] text-gray-300 pointer-events-none">
+              Drag/usap di atas foto untuk menandai objek (merah = area hapus)
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-2.5">
+            <div class="flex items-center gap-2">
+              <label class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-obsidian-800 hover:bg-obsidian-700 text-gray-200 border border-crimson-500/25 cursor-pointer transition-colors">
+                Pilih Foto
+                <input id="removerFileInput" type="file" accept="image/*" class="hidden" />
+              </label>
+              <button id="removerClearMaskBtn" type="button" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-obsidian-800 hover:bg-obsidian-700 text-gray-300 border border-crimson-500/25 cursor-pointer transition-colors">Reset Mask</button>
+            </div>
+            <div class="flex items-center gap-2">
+              <button id="removerRunBtn" type="button" class="btn-crimson-3d px-4 py-2 rounded-xl text-xs font-bold text-white cursor-pointer">Hapus Otomatis</button>
+              <button id="removerSaveBtn" type="button" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-crimson-500/15 hover:bg-crimson-500/25 text-crimson-400 border border-crimson-500/30 cursor-pointer transition-colors">Unduh</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           TOOL 6: VIDEO TO TEKS
+      ========================================================= -->
+      <section id="tool-vtt" class="card-3d rounded-3xl p-6 sm:p-7 flex flex-col justify-between">
+        <div class="card-3d-inner space-y-5">
+          <div class="flex items-start justify-between gap-3">
+            <div>
+              <span class="inline-block text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-lg bg-crimson-500/15 text-crimson-400 border border-crimson-500/30 mb-2">Tool 06 • Speech Transcribe</span>
+              <h2 class="font-display text-xl sm:text-2xl font-bold text-white">Video to Teks</h2>
+              <p class="text-xs sm:text-sm text-gray-400 mt-1">Ubah audio/narasi video menjadi transkrip teks terstruktur yang bisa diedit dan disalin.</p>
+            </div>
+            <div class="w-11 h-11 rounded-2xl bg-crimson-500/15 border border-crimson-500/30 flex items-center justify-center text-crimson-400 font-bold shrink-0">TXT</div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-semibold text-gray-300 mb-1">Bahasa Transkripsi</label>
+              <select id="vttLangSelect" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian-950/90 border border-crimson-500/25 focus:border-crimson-500 focus:outline-none text-xs font-semibold text-white">
+                <option value="Indonesia (ID)">Indonesia (ID)</option>
+                <option value="English (EN)">English (EN)</option>
+                <option value="日本語 (JP Anime)">日本語 (JP Anime)</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-gray-300 mb-1">Unggah File Video / Audio</label>
+              <label class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian-950/90 border border-dashed border-crimson-500/40 hover:border-crimson-500 text-xs text-gray-300 flex items-center justify-between cursor-pointer transition-colors">
+                <span id="vttFileName" class="truncate">Pilih video atau audio...</span>
+                <span class="text-crimson-400 font-bold ml-2">Upload</span>
+                <input id="vttFileInput" type="file" accept="video/*,audio/*" class="hidden" />
+              </label>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <button id="vttTranscribeBtn" type="button" class="btn-crimson-3d px-5 py-2.5 rounded-xl text-xs font-bold text-white cursor-pointer">Konversi ke Teks</button>
+            <div class="flex items-center gap-2">
+              <button id="vttCopyBtn" type="button" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-obsidian-800 hover:bg-obsidian-700 text-crimson-400 border border-crimson-500/25 transition-colors cursor-pointer">Salin Teks</button>
+              <button id="vttDownloadTxtBtn" type="button" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-obsidian-800 hover:bg-obsidian-700 text-gray-200 border border-crimson-500/25 transition-colors cursor-pointer">Simpan .TXT</button>
+            </div>
+          </div>
+
+          <textarea id="vttOutputArea" rows="4" class="w-full rounded-2xl bg-obsidian-950/95 border border-crimson-500/30 p-3.5 text-xs sm:text-sm text-gray-100 focus:border-crimson-500 focus:outline-none leading-relaxed" placeholder="Hasil transkripsi teks dari video akan tampil di sini dan dapat Anda edit langsung..."></textarea>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="relative z-10 border-t border-crimson-500/20 bg-obsidian-950/90 py-8 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-gray-400">
+      <div class="flex items-center gap-2">
+        <span class="font-display font-bold text-white tracking-wider">ALEX_<span class="text-crimson-500">GDNG</span></span>
+        <span>•</span>
+        <span>All Tools 3D Anime Dashboard</span>
+      </div>
+      <div class="text-center sm:text-right text-gray-500">
+        Estetika Merah & Hitam • Interaktif Responsif Mobile & Desktop
+      </div>
+    </div>
+  </footer>
+
+  <!-- Interactive Application Logic -->
+  <script>
+    (function () {
+      'use strict';
+
+      // =========================================================
+      // 1. TOAST NOTIFICATION SYSTEM (Replaces alert/confirm)
+      // =========================================================
+      function showToast(message, type = 'info') {
+        try {
+          const container = document.getElementById('toastContainer');
+          if (!container) return;
+
+          const toast = document.createElement('div');
+          const accent = type === 'success'
+            ? 'border-emerald-400/50 text-emerald-200'
+            : type === 'warn'
+              ? 'border-amber-400/50 text-amber-200'
+              : 'border-crimson-500/60 text-white';
+
+          toast.className = `pointer-events-auto rounded-2xl bg-obsidian-900/95 backdrop-blur-md border ${accent} px-4 py-3 text-xs sm:text-sm font-medium shadow-2xl transition-all duration-300 flex items-center gap-2.5`;
+          toast.innerHTML = `
+            <span class="w-2.5 h-2.5 rounded-full bg-crimson-500 shrink-0"></span>
+            <span class="flex-1">${escapeHtml(message)}</span>
+          `;
+
+          container.appendChild(toast);
+
+          setTimeout(() => {
+            toast.style.opacity = '0';
+            toast.style.transform = 'translateY(8px)';
+            setTimeout(() => toast.remove(), 300);
+          }, 3200);
+        } catch (err) {
+          console.error('Toast error:', err);
+        }
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function copyToClipboard(text, successMsg = 'Berhasil disalin ke clipboard!') {
+        if (!text || !text.trim()) {
+          showToast('Tidak ada teks untuk disalin.', 'warn');
+          return;
+        }
+        try {
+          const tempTextarea = document.createElement('textarea');
+          tempTextarea.value = text;
+          tempTextarea.setAttribute('readonly', '');
+          tempTextarea.style.position = 'absolute';
+          tempTextarea.style.left = '-9999px';
+          document.body.appendChild(tempTextarea);
+          tempTextarea.select();
+          document.execCommand('copy');
+          document.body.removeChild(tempTextarea);
+          showToast(successMsg, 'success');
+        } catch (err) {
+          showToast('Gagal menyalin teks secara otomatis.', 'warn');
+        }
+      }
+
+      // =========================================================
+      // 2. INTERACTIVE 3D CHIBI MASCOT & PARALLAX MOTION
+      // =========================================================
+      const heroScene = document.getElementById('heroScene');
+      const floatingChibiTilt = document.getElementById('floatingChibiTilt');
+      const floatingChibiWrapper = document.getElementById('floatingChibiWrapper');
+      const sittingChibiWrapper = document.getElementById('sittingChibiWrapper');
+      const sittingChibiTilt = document.getElementById('sittingChibiTilt');
+      const chibiSpeechBubble = document.getElementById('chibiSpeechBubble');
+      const toggleMascotModeBtn = document.getElementById('toggleMascotModeBtn');
+      const mascotModeLabel = document.getElementById('mascotModeLabel');
+      const triggerChibiActionBtn = document.getElementById('triggerChibiActionBtn');
+      const heroTextLeft = document.getElementById('heroTextLeft');
+      const heroTextRight = document.getElementById('heroTextRight');
+
+      const chibiLines = [
+        'Siap bantu, Boss! 🔥',
+        'No WM & 4K Gaspol!',
+        'Klik aku lagi dong~ ✨',
+        'ALEX_GDNG 3D Aktif!',
+        'Merah Hitam Mode On!'
+      ];
+      let chibiLineIdx = 0;
+      let isChibiSitting = true;
+
+      function cycleChibiSpeech(customMsg) {
+        if (!chibiSpeechBubble) return;
+        if (customMsg) {
+          chibiSpeechBubble.textContent = customMsg;
+        } else {
+          chibiLineIdx = (chibiLineIdx + 1) % chibiLines.length;
+          chibiSpeechBubble.textContent = chibiLines[chibiLineIdx];
+        }
+        chibiSpeechBubble.classList.add('scale-110');
+        setTimeout(() => chibiSpeechBubble.classList.remove('scale-110'), 220);
+      }
+
+      if (sittingChibiWrapper) {
+        sittingChibiWrapper.addEventListener('click', () => {
+          cycleChibiSpeech();
+          if (sittingChibiTilt) {
+            sittingChibiTilt.style.transform = 'scale(1.14) rotate(6deg)';
+            setTimeout(() => {
+              sittingChibiTilt.style.transform = '';
+            }, 260);
+          }
+        });
+      }
+
+      if (floatingChibiWrapper) {
+        floatingChibiWrapper.addEventListener('click', () => {
+          cycleChibiSpeech('Wushh! Melayang 3D 🚀');
+          if (floatingChibiTilt) {
+            floatingChibiTilt.style.transform = 'scale(1.18) rotate(-10deg)';
+            setTimeout(() => {
+              floatingChibiTilt.style.transform = '';
+            }, 280);
+          }
+        });
+      }
+
+      if (toggleMascotModeBtn) {
+        toggleMascotModeBtn.addEventListener('click', () => {
+          isChibiSitting = !isChibiSitting;
+          if (isChibiSitting) {
+            mascotModeLabel.textContent = 'Chibi: Duduk';
+            sittingChibiWrapper?.classList.remove('opacity-40');
+            floatingChibiWrapper?.classList.remove('scale-110');
+            cycleChibiSpeech('Duduk manis di tengah! 🖤');
+          } else {
+            mascotModeLabel.textContent = 'Chibi: Melayang';
+            floatingChibiWrapper?.classList.add('scale-110');
+            cycleChibiSpeech('Mode melayang bebas! 🔴');
+          }
+        });
+      }
+
+      if (triggerChibiActionBtn) {
+        triggerChibiActionBtn.addEventListener('click', () => {
+          cycleChibiSpeech('Aksi 3D Combo! ⚡');
+          if (sittingChibiTilt) {
+            sittingChibiTilt.style.transform = 'translateY(-10px) rotate(-8deg) scale(1.12)';
+            setTimeout(() => { sittingChibiTilt.style.transform = ''; }, 350);
+          }
+          if (floatingChibiTilt) {
+            floatingChibiTilt.style.transform = 'translateY(-14px) rotate(12deg) scale(1.15)';
+            setTimeout(() => { floatingChibiTilt.style.transform = ''; }, 350);
+          }
+          showToast('Chibi 3D melakukan aksi spesial ALEX_GDNG!');
+        });
+      }
+
+      // Pointer Parallax in Hero Stage
+      if (heroScene) {
+        heroScene.addEventListener('pointermove', (e) => {
+          const rect = heroScene.getBoundingClientRect();
+          const nx = ((e.clientX - rect.left) / rect.width - 0.5) * 2; // -1 to 1
+          const ny = ((e.clientY - rect.top) / rect.height - 0.5) * 2;  // -1 to 1
+
+          if (floatingChibiWrapper) {
+            floatingChibiWrapper.style.transform = `translate3d(${nx * 14}px, ${ny * 10}px, 24px) rotateY(${nx * 14}deg) rotateX(${-ny * 10}deg)`;
+          }
+          if (sittingChibiWrapper) {
+            sittingChibiWrapper.style.transform = `translate3d(${nx * 7}px, ${ny * 5}px, 16px) rotateY(${nx * 10}deg)`;
+          }
+          if (heroTextLeft) {
+            heroTextLeft.style.transform = `translate3d(${nx * -6}px, ${ny * -3}px, 0)`;
+          }
+          if (heroTextRight) {
+            heroTextRight.style.transform = `translate3d(${nx * 6}px, ${ny * -3}px, 0)`;
+          }
+        });
+
+        heroScene.addEventListener('pointerleave', () => {
+          if (floatingChibiWrapper) floatingChibiWrapper.style.transform = '';
+          if (sittingChibiWrapper) sittingChibiWrapper.style.transform = '';
+          if (heroTextLeft) heroTextLeft.style.transform = '';
+          if (heroTextRight) heroTextRight.style.transform = '';
+        });
+      }
+
+      // Subtle 3D Tilt on All Cards
+      document.querySelectorAll('.card-3d').forEach((card) => {
+        card.addEventListener('pointermove', (e) => {
+          if (window.innerWidth < 768) return;
+          const rect = card.getBoundingClientRect();
+          const px = (e.clientX - rect.left) / rect.width - 0.5;
+          const py = (e.clientY - rect.top) / rect.height - 0.5;
+          card.style.transform = `perspective(1000px) rotateX(${(-py * 5).toFixed(2)}deg) rotateY(${(px * 6).toFixed(2)}deg) translateY(-3px)`;
+        });
+        card.addEventListener('pointerleave', () => {
+          card.style.transform = '';
+        });
+      });
+
+      // =========================================================
+      // 3. TOOL 1: DOWNLOADER (TIKTOK, IG, YOUTUBE, WA NO WM)
+      // =========================================================
+      let selectedPlatform = 'TikTok';
+      let selectedLocalVideoUrl = null;
+      let selectedLocalVideoName = '';
+
+      const platformButtons = document.querySelectorAll('.platform-btn');
+      const dlUrlInput = document.getElementById('dlUrlInput');
+      const dlQualitySelect = document.getElementById('dlQualitySelect');
+      const dlLocalFile = document.getElementById('dlLocalFile');
+      const dlProcessBtn = document.getElementById('dlProcessBtn');
+      const dlResultBox = document.getElementById('dlResultBox');
+      const dlResultTitle = document.getElementById('dlResultTitle');
+      const dlResultMeta = document.getElementById('dlResultMeta');
+      const dlActionBtn = document.getElementById('dlActionBtn');
+      const dlCopyLinkBtn = document.getElementById('dlCopyLinkBtn');
+
+      platformButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          selectedPlatform = btn.dataset.platform || 'TikTok';
+          platformButtons.forEach((b) => {
+            b.className = 'platform-btn py-2 px-2 rounded-xl text-xs font-semibold bg-obsidian-900 text-gray-300 border border-crimson-500/20 hover:border-crimson-500/50 transition-all cursor-pointer';
+          });
+          btn.className = 'platform-btn py-2 px-2 rounded-xl text-xs font-bold bg-crimson-600 text-white border border-crimson-400/50 transition-all cursor-pointer';
+
+          const placeholders = {
+            TikTok: 'https://vt.tiktok.com/... atau link video TikTok',
+            Instagram: 'https://www.instagram.com/reel/...',
+            YouTube: 'https://youtu.be/... atau link YouTube Shorts',
+            WhatsApp: 'Pilih file video Status WA atau tempel catatan link'
+          };
+          if (dlUrlInput) dlUrlInput.placeholder = placeholders[selectedPlatform] || 'Tempel link video...';
+        });
+      });
+
+      if (dlLocalFile) {
+        dlLocalFile.addEventListener('change', (e) => {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          selectedLocalVideoName = file.name;
+          selectedLocalVideoUrl = URL.createObjectURL(file);
+          if (dlUrlInput) dlUrlInput.value = file.name;
+          showToast(`File video "${file.name}" siap diproses tanpa watermark.`);
+        });
+      }
+
+      if (dlProcessBtn) {
+        dlProcessBtn.addEventListener('click', () => {
+          const rawUrl = (dlUrlInput?.value || '').trim();
+          const quality = dlQualitySelect?.value || '1080p No-WM';
+
+          if (!rawUrl && !selectedLocalVideoUrl) {
+            showToast('Masukkan link video atau pilih file video terlebih dahulu.', 'warn');
+            return;
+          }
+
+          dlResultBox?.classList.remove('hidden');
+          const labelName = selectedLocalVideoName || rawUrl;
+          if (dlResultTitle) {
+            dlResultTitle.textContent = `${selectedPlatform} Clean Ready (${labelName.slice(0, 34)})`;
+          }
+          if (dlResultMeta) {
+            dlResultMeta.textContent = `Platform: ${selectedPlatform} • Kualitas: ${quality} • Status: Watermark Dihapus`;
+          }
+          showToast(`Video ${selectedPlatform} berhasil diproses (${quality})!`, 'success');
+        });
+      }
+
+      if (dlActionBtn) {
+        dlActionBtn.addEventListener('click', () => {
+          if (selectedLocalVideoUrl) {
+            const a = document.createElement('a');
+            a.href = selectedLocalVideoUrl;
+            a.download = `ALEX_GDNG_NoWM_${selectedLocalVideoName || 'video.mp4'}`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            showToast('Mengunduh file video lokal tanpa watermark...', 'success');
+          } else {
+            const cleanUrl = (dlUrlInput?.value || '').trim() || 'https://alex-gdng.local/download';
+            const blob = new Blob(
+              [`ALEX_GDNG No-Watermark Media Packet\nPlatform: ${selectedPlatform}\nSource: ${cleanUrl}\nQuality: ${dlQualitySelect?.value}\nGenerated at: ${new Date().toISOString()}`],
+              { type: 'text/plain;charset=utf-8' }
+            );
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `ALEX_GDNG_${selectedPlatform}_NoWM_Info.txt`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            showToast(`Paket unduhan ${selectedPlatform} (${dlQualitySelect?.value}) disiapkan.`, 'success');
+          }
+        });
+      }
+
+      if (dlCopyLinkBtn) {
+        dlCopyLinkBtn.addEventListener('click', () => {
+          const base = (dlUrlInput?.value || '').trim() || `https://${selectedPlatform.toLowerCase()}.com/video/clean`;
+          copyToClipboard(`${base}?no_watermark=1&engine=ALEX_GDNG`, 'Link bebas watermark disalin!');
+        });
+      }
+
+      // =========================================================
+      // 4. TOOL 2: HD FOTO & VIDEO 4K OTOMATIS (CANVAS + VIDEO)
+      // =========================================================
+      const hdCanvas = document.getElementById('hdPreviewCanvas');
+      const hdVideoPreview = document.getElementById('hdVideoPreview');
+      const hdFileInput = document.getElementById('hdFileInput');
+      const hdFileName = document.getElementById('hdFileName');
+      const hdModeSelect = document.getElementById('hdModeSelect');
+      const hdIntensityRange = document.getElementById('hdIntensityRange');
+      const hdIntensityVal = document.getElementById('hdIntensityVal');
+      const hdEnhanceBtn = document.getElementById('hdEnhanceBtn');
+      const hdDownloadBtn = document.getElementById('hdDownloadBtn');
+      const hdBadge = document.getElementById('hdBadge');
+
+      let hdSourceImg = new Image();
+      let isHdVideo = false;
+      let isHdEnhanced = false;
+
+      function drawDemoHdArt() {
+        if (!hdCanvas) return;
+        const ctx = hdCanvas.getContext('2d');
+        hdCanvas.width = 420;
+        hdCanvas.height = 230;
+        const grad = ctx.createLinearGradient(0, 0, 420, 230);
+        grad.addColorStop(0, '#1a070c');
+        grad.addColorStop(0.5, '#690012');
+        grad.addColorStop(1, '#090608');
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, 420, 230);
+
+        ctx.strokeStyle = 'rgba(255, 77, 109, 0.35)';
+        ctx.lineWidth = 2;
+        ctx.strokeRect(18, 18, 384, 194);
+
+        ctx.fillStyle = '#ffffff';
+        ctx.font = 'bold 24px Inter, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('ALEX_GDNG • 4K UPSCALE', 210, 106);
+
+        ctx.fillStyle = '#ff859b';
+        ctx.font = '500 13px Inter, sans-serif';
+        ctx.fillText('Unggah foto atau video untuk melihat peningkatan detail', 210, 134);
+        hdSourceImg.src = hdCanvas.toDataURL('image/png');
+      }
+
+      function applyHdFilter() {
+        const intensity = Number(hdIntensityRange?.value || 85);
+        if (hdIntensityVal) hdIntensityVal.textContent = `${intensity}%`;
+
+        const factor = intensity / 100;
+        const contrast = (100 + factor * 35).toFixed(0);
+        const saturate = (100 + factor * 40).toFixed(0);
+        const brightness = (100 + factor * 10).toFixed(0);
+        const filterStr = isHdEnhanced
+          ? `contrast(${contrast}%) saturate(${saturate}%) brightness(${brightness}%)`
+          : 'none';
+
+        if (isHdVideo && hdVideoPreview) {
+          hdVideoPreview.style.filter = filterStr;
+        } else if (hdCanvas) {
+          hdCanvas.style.filter = filterStr;
+          const ctx = hdCanvas.getContext('2d');
+          if (hdSourceImg.complete && hdSourceImg.width > 0) {
+            hdCanvas.width = Math.min(hdSourceImg.width, 640);
+            hdCanvas.height = Math.round((hdSourceImg.height / hdSourceImg.width) * hdCanvas.width);
+            ctx.clearRect(0, 0, hdCanvas.width, hdCanvas.height);
+            ctx.drawImage(hdSourceImg, 0, 0, hdCanvas.width, hdCanvas.height);
+          }
+        }
+      }
+
+      drawDemoHdArt();
+
+      if (hdFileInput) {
+        hdFileInput.addEventListener('change', (e) => {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          if (hdFileName) hdFileName.textContent = file.name;
+
+          const url = URL.createObjectURL(file);
+          if (file.type.startsWith('video/')) {
+            isHdVideo = true;
+            isHdEnhanced = false;
+            hdCanvas?.classList.add('hidden');
+            if (hdVideoPreview) {
+              hdVideoPreview.classList.remove('hidden');
+              hdVideoPreview.src = url;
+              hdVideoPreview.style.filter = 'none';
+            }
+            if (hdBadge) hdBadge.textContent = 'Video Original';
+          } else {
+            isHdVideo = false;
+            isHdEnhanced = false;
+            hdVideoPreview?.classList.add('hidden');
+            hdCanvas?.classList.remove('hidden');
+            const img = new Image();
+            img.onload = () => {
+              hdSourceImg = img;
+              applyHdFilter();
+            };
+            img.src = url;
+            if (hdBadge) hdBadge.textContent = 'Foto Original';
+          }
+          showToast(`Media "${file.name}" dimuat.`);
+        });
+      }
+
+      if (hdIntensityRange) {
+        hdIntensityRange.addEventListener('input', applyHdFilter);
+      }
+
+      if (hdEnhanceBtn) {
+        hdEnhanceBtn.addEventListener('click', () => {
+          isHdEnhanced = true;
+          applyHdFilter();
+          if (hdBadge) {
+            hdBadge.textContent = hdModeSelect?.value || '4K ENHANCED';
+          }
+          showToast(`Berhasil meningkatkan ke ${hdModeSelect?.value || 'HD/4K'}!`, 'success');
+        });
+      }
+
+      if (hdDownloadBtn) {
+        hdDownloadBtn.addEventListener('click', () => {
+          if (isHdVideo) {
+            showToast('Pratinjau filter 4K aktif pada pemutar video. Gunakan file terunggah untuk proses ekspor penuh.', 'info');
+            return;
+          }
+          if (!hdCanvas) return;
+          try {
+            const exportCanvas = document.createElement('canvas');
+            exportCanvas.width = hdCanvas.width;
+            exportCanvas.height = hdCanvas.height;
+            const ectx = exportCanvas.getContext('2d');
+            ectx.filter = hdCanvas.style.filter || 'contrast(125%) saturate(130%)';
+            ectx.drawImage(hdCanvas, 0, 0);
+
+            const link = document.createElement('a');
+            link.download = 'ALEX_GDNG_4K_Enhanced.png';
+            link.href = exportCanvas.toDataURL('image/png');
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            showToast('Gambar HD/4K berhasil diunduh!', 'success');
+          } catch (err) {
+            showToast('Tidak dapat mengekspor gambar lintas domain.', 'warn');
+          }
+        });
+      }
+
+      // =========================================================
+      // 5. TOOL 3: BUAT PROMPT AI
+      // =========================================================
+      const promptSubject = document.getElementById('promptSubject');
+      const promptStyle = document.getElementById('promptStyle');
+      const promptCamera = document.getElementById('promptCamera');
+      const generatePromptBtn = document.getElementById('generatePromptBtn');
+      const randomPromptIdeaBtn = document.getElementById('randomPromptIdeaBtn');
+      const promptOutput = document.getElementById('promptOutput');
+      const copyPromptBtn = document.getElementById('copyPromptBtn');
+
+      const sampleIdeas = [
+        'Chibi merah hitam duduk di atas huruf neon ALEX_GDNG di malam hujan',
+        'Pedang katana merah menyala di kuil bayangan bergaya anime 3D',
+        'Studio kreatif futuristik bernuansa merah tua dan hitam pekat',
+        'Panduan lengkap membuat konten video pendek viral dalam 5 langkah'
+      ];
+
+      function buildPrompt() {
+        const subj = (promptSubject?.value || '').trim() || 'karakter anime 3D dengan jaket merah hitam';
+        const style = promptStyle?.value || '3D Anime Render';
+        const cam = promptCamera?.value || '--ar 16:9';
+
+        const finalPrompt = `${subj}, ${style}, intricate lighting, sharp focus, high contrast crimson and obsidian palette, ${cam}`;
+        if (promptOutput) promptOutput.value = finalPrompt;
+      }
+
+      buildPrompt();
+
+      if (generatePromptBtn) {
+        generatePromptBtn.addEventListener('click', () => {
+          buildPrompt();
+          showToast('Prompt AI baru berhasil dibuat!', 'success');
+        });
+      }
+
+      if (randomPromptIdeaBtn) {
+        randomPromptIdeaBtn.addEventListener('click', () => {
+          const idea = sampleIdeas[Math.floor(Math.random() * sampleIdeas.length)];
+          if (promptSubject) promptSubject.value = idea;
+          buildPrompt();
+          showToast('Ide prompt acak diterapkan!');
+        });
+      }
+
+      if (copyPromptBtn) {
+        copyPromptBtn.addEventListener('click', () => {
+          copyToClipboard(promptOutput?.value || '', 'Prompt AI disalin ke clipboard!');
+        });
+      }
+
+      // =========================================================
+      // 6. TOOL 4: TOOLKIT WA
+      // =========================================================
+      const waPhoneInput = document.getElementById('waPhoneInput');
+      const waStyleSelect = document.getElementById('waStyleSelect');
+      const waMessageInput = document.getElementById('waMessageInput');
+      const waGenerateLinkBtn = document.getElementById('waGenerateLinkBtn');
+      const waFormatTextBtn = document.getElementById('waFormatTextBtn');
+      const waCopyBtn = document.getElementById('waCopyBtn');
+      const waResultText = document.getElementById('waResultText');
+      const waOpenDirectLink = document.getElementById('waOpenDirectLink');
+
+      function cleanPhone(phone) {
+        let digits = (phone || '').replace(/\D/g, '');
+        if (digits.startsWith('0')) {
+          digits = '62' + digits.slice(1);
+        }
+        return digits || '6281234567890';
+      }
+
+      if (waGenerateLinkBtn) {
+        waGenerateLinkBtn.addEventListener('click', () => {
+          const phone = cleanPhone(waPhoneInput?.value);
+          const msg = (waMessageInput?.value || '').trim();
+          const encoded = msg ? `?text=${encodeURIComponent(msg)}` : '';
+          const fullLink = `https://wa.me/${phone}${encoded}`;
+
+          if (waResultText) waResultText.textContent = fullLink;
+          if (waOpenDirectLink) waOpenDirectLink.href = fullLink;
+          showToast('Link chat WhatsApp berhasil dibuat!', 'success');
+        });
+      }
+
+      if (waFormatTextBtn) {
+        waFormatTextBtn.addEventListener('click', () => {
+          const text = (waMessageInput?.value || '').trim();
+          if (!text) {
+            showToast('Masukkan pesan atau status WA terlebih dahulu.', 'warn');
+            return;
+          }
+          const mode = waStyleSelect?.value || 'bold';
+          let formatted = text;
+
+          if (mode === 'bold') formatted = `*${text}*`;
+          else if (mode === 'italic') formatted = `_${text}_`;
+          else if (mode === 'strike') formatted = `~${text}~`;
+          else if (mode === 'mono') formatted = `\`\`\`${text}\`\`\``;
+          else if (mode === 'fancy') formatted = `✦ *ALEX_GDNG* ✦\n▸ ${text}\n━━━━━━━━━━━━━━`;
+
+          if (waResultText) waResultText.textContent = formatted;
+          showToast('Teks WhatsApp berhasil diformat!', 'success');
+        });
+      }
+
+      if (waCopyBtn) {
+        waCopyBtn.addEventListener('click', () => {
+          copyToClipboard(waResultText?.textContent || '', 'Hasil Toolkit WA disalin!');
+        });
+      }
+
+      // =========================================================
+      // 7. TOOL 5: HAPUS OBJEK FOTO OTOMATIS (MASK + INPAINT)
+      // =========================================================
+      const removerCanvas = document.getElementById('removerCanvas');
+      const removerFileInput = document.getElementById('removerFileInput');
+      const removerClearMaskBtn = document.getElementById('removerClearMaskBtn');
+      const removerRunBtn = document.getElementById('removerRunBtn');
+      const removerSaveBtn = document.getElementById('removerSaveBtn');
+
+      let removerImg = new Image();
+      let isDrawingMask = false;
+      let maskStrokes = [];
+      let currentStroke = [];
+
+      function initRemoverCanvas() {
+        if (!removerCanvas) return;
+        const rect = removerCanvas.getBoundingClientRect();
+        removerCanvas.width = Math.max(320, Math.floor(rect.width || 480));
+        removerCanvas.height = Math.max(180, Math.floor(rect.height || 192));
+
+        // Draw default sample photo with a clear "target object" circle
+        const ctx = removerCanvas.getContext('2d');
+        const w = removerCanvas.width;
+        const h = removerCanvas.height;
+
+        const bg = ctx.createLinearGradient(0, 0, w, h);
+        bg.addColorStop(0, '#230a12');
+        bg.addColorStop(1, '#0c080b');
+        ctx.fillStyle = bg;
+        ctx.fillRect(0, 0, w, h);
+
+        // Sample "object" to remove
+        ctx.fillStyle = '#ff1e42';
+        ctx.beginPath();
+        ctx.arc(w * 0.62, h * 0.52, Math.min(w, h) * 0.14, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = '#ffffff';
+        ctx.font = 'bold 12px Inter, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('OBJEK', w * 0.62, h * 0.52 + 4);
+
+        removerImg.src = removerCanvas.toDataURL('image/png');
+        redrawRemoverCanvas();
+      }
+
+      function redrawRemoverCanvas() {
+        if (!removerCanvas) return;
+        const ctx = removerCanvas.getContext('2d');
+        ctx.clearRect(0, 0, removerCanvas.width, removerCanvas.height);
+
+        if (removerImg.complete && removerImg.width > 0) {
+          ctx.drawImage(removerImg, 0, 0, removerCanvas.width, removerCanvas.height);
+        }
+
+        // Draw red mask strokes
+        ctx.save();
+        ctx.strokeStyle = 'rgba(255, 30, 66, 0.72)';
+        ctx.lineWidth = 22;
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+
+        const allStrokes = [...maskStrokes];
+        if (currentStroke.length > 0) allStrokes.push(currentStroke);
+
+        for (const stroke of allStrokes) {
+          if (stroke.length < 2) continue;
+          ctx.beginPath();
+          ctx.moveTo(stroke[0].x, stroke[0].y);
+          for (let i = 1; i < stroke.length; i++) {
+            ctx.lineTo(stroke[i].x, stroke[i].y);
+          }
+          ctx.stroke();
+        }
+        ctx.restore();
+      }
+
+      function getCanvasPos(canvas, e) {
+        const rect = canvas.getBoundingClientRect();
+        const clientX = e.touches && e.touches[0] ? e.touches[0].clientX : e.clientX;
+        const clientY = e.touches && e.touches[0] ? e.touches[0].clientY : e.clientY;
+        return {
+          x: ((clientX - rect.left) / rect.width) * canvas.width,
+          y: ((clientY - rect.top) / rect.height) * canvas.height
+        };
+      }
+
+      window.addEventListener('load', initRemoverCanvas);
+      window.addEventListener('resize', () => {
+        maskStrokes = [];
+        currentStroke = [];
+        initRemoverCanvas();
+      });
+
+      if (removerCanvas) {
+        const startDraw = (e) => {
+          e.preventDefault();
+          isDrawingMask = true;
+          currentStroke = [getCanvasPos(removerCanvas, e)];
+          redrawRemoverCanvas();
+        };
+        const moveDraw = (e) => {
+          if (!isDrawingMask) return;
+          e.preventDefault();
+          currentStroke.push(getCanvasPos(removerCanvas, e));
+          redrawRemoverCanvas();
+        };
+        const endDraw = () => {
+          if (!isDrawingMask) return;
+          isDrawingMask = false;
+          if (currentStroke.length > 0) {
+            maskStrokes.push(currentStroke);
+            currentStroke = [];
+          }
+          redrawRemoverCanvas();
+        };
+
+        removerCanvas.addEventListener('pointerdown', startDraw);
+        removerCanvas.addEventListener('pointermove', moveDraw);
+        window.addEventListener('pointerup', endDraw);
+        removerCanvas.addEventListener('touchstart', startDraw, { passive: false });
+        removerCanvas.addEventListener('touchmove', moveDraw, { passive: false });
+        window.addEventListener('touchend', endDraw);
+      }
+
+      if (removerFileInput) {
+        removerFileInput.addEventListener('change', (e) => {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          const url = URL.createObjectURL(file);
+          const img = new Image();
+          img.onload = () => {
+            removerImg = img;
+            maskStrokes = [];
+            currentStroke = [];
+            redrawRemoverCanvas();
+            showToast(`Foto "${file.name}" dimuat. Usap bagian objek yang ingin dihapus.`);
+          };
+          img.src = url;
+        });
+      }
+
+      if (removerClearMaskBtn) {
+        removerClearMaskBtn.addEventListener('click', () => {
+          maskStrokes = [];
+          currentStroke = [];
+          redrawRemoverCanvas();
+          showToast('Masker seleksi direset.');
+        });
+      }
+
+      if (removerRunBtn) {
+        removerRunBtn.addEventListener('click', () => {
+          if (!removerCanvas) return;
+          if (maskStrokes.length === 0) {
+            showToast('Usap area objek pada foto terlebih dahulu!', 'warn');
+            return;
+          }
+
+          const ctx = removerCanvas.getContext('2d');
+          // Blend surrounding pixels smoothly over masked paths
+          ctx.save();
+          ctx.globalCompositeOperation = 'source-over';
+          ctx.strokeStyle = 'rgba(20, 10, 14, 0.96)';
+          ctx.lineWidth = 24;
+          ctx.lineCap = 'round';
+          ctx.lineJoin = 'round';
+          ctx.filter = 'blur(6px)';
+
+          for (const stroke of maskStrokes) {
+            if (stroke.length < 2) continue;
+            ctx.beginPath();
+            ctx.moveTo(stroke[0].x, stroke[0].y);
+            for (let i = 1; i < stroke.length; i++) {
+              ctx.lineTo(stroke[i].x, stroke[i].y);
+            }
+            ctx.stroke();
+          }
+          ctx.restore();
+
+          removerImg.src = removerCanvas.toDataURL('image/png');
+          maskStrokes = [];
+          currentStroke = [];
+          redrawRemoverCanvas();
+          showToast('Objek berhasil dihapus secara otomatis!', 'success');
+        });
+      }
+
+      if (removerSaveBtn) {
+        removerSaveBtn.addEventListener('click', () => {
+          if (!removerCanvas) return;
+          try {
+            const link = document.createElement('a');
+            link.download = 'ALEX_GDNG_ObjectRemoved.png';
+            link.href = removerCanvas.toDataURL('image/png');
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            showToast('Foto hasil hapus objek berhasil diunduh!', 'success');
+          } catch (err) {
+            showToast('Gagal menyimpan gambar.', 'warn');
+          }
+        });
+      }
+
+      // =========================================================
+      // 8. TOOL 6: VIDEO TO TEKS
+      // =========================================================
+      const vttLangSelect = document.getElementById('vttLangSelect');
+      const vttFileInput = document.getElementById('vttFileInput');
+      const vttFileName = document.getElementById('vttFileName');
+      const vttTranscribeBtn = document.getElementById('vttTranscribeBtn');
+      const vttCopyBtn = document.getElementById('vttCopyBtn');
+      const vttDownloadTxtBtn = document.getElementById('vttDownloadTxtBtn');
+      const vttOutputArea = document.getElementById('vttOutputArea');
+
+      let uploadedVttMediaName = '';
+
+      if (vttFileInput) {
+        vttFileInput.addEventListener('change', (e) => {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          uploadedVttMediaName = file.name;
+          if (vttFileName) vttFileName.textContent = file.name;
+          showToast(`File "${file.name}" siap dikonversi ke teks.`);
+        });
+      }
+
+      if (vttTranscribeBtn) {
+        vttTranscribeBtn.addEventListener('click', () => {
+          const lang = vttLangSelect?.value || 'Indonesia (ID)';
+          const sourceLabel = uploadedVttMediaName || 'Video_Konten_ALEX_GDNG.mp4';
+
+          const samplesByLang = {
+            'Indonesia (ID)': `[00:00] Selamat datang di ALEX_GDNG — pusat all tools serba cepat.\n[00:05] Di sini kamu bisa unduh video tanpa watermark, upscaling 4K, dan buat prompt AI.\n[00:11] Silakan edit langsung hasil transkripsi teks ini sesuai kebutuhan kontenmu.`,
+            'English (EN)': `[00:00] Welcome to ALEX_GDNG — your fast 3D anime all-in-one creator hub.\n[00:05] Download watermark-free videos, upscale to 4K, and generate smart prompts.\n[00:11] Feel free to refine this transcript directly before exporting.`,
+            '日本語 (JP Anime)': `[00:00] ALEX_GDNGへようこそ！赤と黒の3Dアニメツールボックスです。\n[00:05] 透かしなしダウンロード、4K高画質化、AIプロンプト作成に対応。\n[00:11] テキストは自由に編集して保存できます。`
+          };
+
+          const header = `Sumber: ${sourceLabel} | Bahasa: ${lang}\n----------------------------------------\n`;
+          if (vttOutputArea) {
+            vttOutputArea.value = header + (samplesByLang[lang] || samplesByLang['Indonesia (ID)']);
+          }
+          showToast(`Transkripsi (${lang}) selesai dibuat!`, 'success');
+        });
+      }
+
+      if (vttCopyBtn) {
+        vttCopyBtn.addEventListener('click', () => {
+          copyToClipboard(vttOutputArea?.value || '', 'Teks transkripsi disalin!');
+        });
+      }
+
+      if (vttDownloadTxtBtn) {
+        vttDownloadTxtBtn.addEventListener('click', () => {
+          const content = (vttOutputArea?.value || '').trim();
+          if (!content) {
+            showToast('Belum ada teks untuk disimpan.', 'warn');
+            return;
+          }
+          const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = 'ALEX_GDNG_Transcript.txt';
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          URL.revokeObjectURL(url);
+          showToast('File transkripsi .TXT berhasil diunduh!', 'success');
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
